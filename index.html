@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Shan &amp; Pop's Big Day — Wedding Planner</title>
+
+  <!-- PWA & Home Screen Meta Tags -->
+  <meta name="theme-color" content="#DB2777" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Shan & Pop" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Shan%20%26%20Pop's%20Big%20Day%22%2C%22short_name%22%3A%22Shan%20%26%20Pop%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23FFF5F7%22%2C%22theme_color%22%3A%22%23DB2777%22%7D" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blush: '#FFF5F7',
+            blushSoft: '#FCE7F3',
+            blushBorder: '#F9D5E5',
+            roseMain: '#DB2777',
+            roseDark: '#9D174D',
+            roseSoft: '#F472B6',
+            berry: '#3B1D2E',
+            berryMuted: '#7A5468'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FFF5F7;
+      color: #3B1D2E;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #FCE7F3; }
+    ::-webkit-scrollbar-thumb { background: #F4A3C5; border-radius: 9999px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .pb-safe { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
+
+    /* Sliding JMD/USD Toggle Pill */
+    .curr-switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      background: #FCE7F3;
+      border: 1px solid #F9D5E5;
+      border-radius: 9999px;
+      padding: 2px;
+      cursor: pointer;
+      user-select: none;
+      width: 82px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+    .curr-switch-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 38px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #DB2777;
+      transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 1px 3px rgba(157, 23, 77, 0.3);
+    }
+    .curr-switch.is-usd .curr-switch-thumb {
+      transform: translateX(38px);
+    }
+    .curr-switch span {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    .curr-switch:not(.is-usd) .lbl-jmd { color: #FFFFFF; }
+    .curr-switch:not(.is-usd) .lbl-usd { color: #7A5468; }
+    .curr-switch.is-usd .lbl-jmd { color: #7A5468; }
+    .curr-switch.is-usd .lbl-usd { color: #FFFFFF; }
+
+    /* Reception Room Canvas */
+    #roomCanvas {
+      background-image:
+        radial-gradient(#F9D5E5 1px, transparent 1px);
+      background-size: 20px 20px;
+      background-color: #FFFFFF;
+      touch-action: none;
+    }
+
+    /* Pink & Charcoal Dark Mode Theme */
+    html.dark-pink body {
+      background-color: #160B12;
+      color: #FCE7F3;
+    }
+    html.dark-pink header,
+    html.dark-pink #mobileBottomNav {
+      background-color: rgba(28, 13, 23, 0.96);
+      border-color: #4A1D36;
+    }
+    html.dark-pink .bg-white { background-color: #23111D !important; }
+    html.dark-pink .bg-blush,
+    html.dark-pink .bg-blush\/80,
+    html.dark-pink .bg-blush\/50,
+    html.dark-pink .bg-blush\/40 { background-color: #1B0D17 !important; }
+    html.dark-pink .bg-blushSoft,
+    html.dark-pink .bg-blushSoft\/70 { background-color: #36162A !important; }
+    html.dark-pink .border-blushBorder,
+    html.dark-pink .border-blushBorder\/70,
+    html.dark-pink .border-blushBorder\/60,
+    html.dark-pink .border-blushBorder\/50 { border-color: #4A1D36 !important; }
+    html.dark-pink .text-berry { color: #FCE7F3 !important; }
+    html.dark-pink .text-berryMuted { color: #D8A4BE !important; }
+    html.dark-pink .text-roseDark { color: #F9A8D4 !important; }
+    html.dark-pink .text-roseMain { color: #F472B6 !important; }
+    html.dark-pink input,
+    html.dark-pink textarea,
+    html.dark-pink select {
+      background-color: #180B14;
+      color: #FCE7F3;
+      border-color: #562340;
+    }
+    html.dark-pink .curr-switch {
+      background: #36162A;
+      border-color: #5E2646;
+    }
+    html.dark-pink #roomCanvas {
+      background-color: #1D0E18;
+      background-image: radial-gradient(#562340 1px, transparent 1px);
+    }
+    .room-table {
+      position: absolute;
+      user-select: none;
+      touch-action: none;
+      cursor: grab;
+      transition: box-shadow 0.15s ease, transform 0.1s ease;
+    }
+    .room-table:active {
+      cursor: grabbing;
+      z-index: 20;
+      transform: scale(1.03);
+      box-shadow: 0 10px 25px rgba(219, 39, 119, 0.25);
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-blushBorder shadow-sm no-print">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <!-- Brand -->
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="font-display text-2xl sm:text-3xl font-bold leading-none text-roseDark tracking-tight truncate">
+              Shan &amp; Pop's Big Day
+            </h1>
+            <span class="hidden sm:inline-block px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-blushSoft text-roseMain border border-blushBorder">
+              Shan &amp; Pops Forever
+            </span>
+          </div>
+          <div class="flex items-center gap-2 mt-1 flex-wrap">
+            <p id="countdownText" class="text-[11px] sm:text-xs font-semibold text-roseMain">Loading countdown...</p>
+            <span class="text-blushBorder">•</span>
+            <button id="syncBadge" onclick="triggerManualSync()" class="flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              <span id="syncLabel">Saved Offline</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Settings Button + Clickable Heart Photo Avatar -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="toggleDarkPinkTheme()" id="themeToggleBtn" class="p-2 rounded-full bg-blush border border-blushBorder text-roseDark hover:bg-blushSoft transition" title="Toggle Pink & Charcoal Dark Mode">
+            <span id="themeToggleIcon" class="text-sm leading-none">🌙</span>
+          </button>
+          <button onclick="openSettingsModal()" class="p-2 rounded-full bg-blush border border-blushBorder text-roseDark hover:bg-blushSoft transition" title="Settings, Rate & Sync">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </button>
+
+          <!-- Clickable Heart / Couple Photo Slot -->
+          <button onclick="openAvatarModal()" id="headerAvatarBtn" title="Tap to add or change couple photo" class="relative w-11 h-11 rounded-full bg-roseMain text-white flex items-center justify-center shadow-md ring-2 ring-blushBorder overflow-hidden hover:ring-roseMain transition">
+            <img id="headerAvatarImg" class="w-full h-full object-cover hidden" alt="Shan & Pop" />
+            <svg id="headerHeartSvg" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+            <span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-white text-roseMain flex items-center justify-center shadow text-[9px] font-bold">+</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Desktop Tabs Navigation -->
+      <nav id="desktopTabs" class="hidden md:flex items-center gap-1 mt-2.5 pt-2 border-t border-blushBorder/60 overflow-x-auto no-scrollbar"></nav>
+    </div>
+  </header>
+
+  <!-- KPI PROGRESS STRIP -->
+  <section class="bg-blush/80 border-b border-blushBorder/60 no-print">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
+      <div class="bg-white rounded-xl px-3 py-2 border border-blushBorder/70 shadow-xs">
+        <div class="text-[10px] uppercase tracking-wider font-semibold text-berryMuted">Checklist</div>
+        <div class="flex items-baseline justify-between mt-0.5">
+          <span id="kpiChecklist" class="text-lg font-bold text-roseDark">0%</span>
+          <span id="kpiChecklistCount" class="text-[11px] text-berryMuted">0/0</span>
+        </div>
+        <div class="w-full h-1.5 bg-blushSoft rounded-full mt-1 overflow-hidden">
+          <div id="kpiChecklistBar" class="h-full bg-roseMain rounded-full transition-all duration-300" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl px-3 py-2 border border-blushBorder/70 shadow-xs">
+        <div class="text-[10px] uppercase tracking-wider font-semibold text-berryMuted">Budget Total</div>
+        <div class="flex items-baseline justify-between mt-0.5">
+          <span id="kpiBudgetTotal" class="text-sm sm:text-base font-bold text-roseMain truncate">J$0</span>
+        </div>
+        <div id="kpiBudgetRate" class="text-[10px] text-berryMuted mt-0.5">1 USD = 170 JMD</div>
+      </div>
+      <div class="bg-white rounded-xl px-3 py-2 border border-blushBorder/70 shadow-xs">
+        <div class="text-[10px] uppercase tracking-wider font-semibold text-berryMuted">Guests Attending</div>
+        <div class="flex items-baseline justify-between mt-0.5">
+          <span id="kpiGuestsTotal" class="text-lg font-bold text-berry">0</span>
+          <span id="kpiRsvp" class="text-[11px] text-roseMain font-semibold">0 RSVP</span>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl px-3 py-2 border border-blushBorder/70 shadow-xs">
+        <div class="text-[10px] uppercase tracking-wider font-semibold text-berryMuted">Wedding Day</div>
+        <div class="flex items-baseline justify-between mt-0.5">
+          <span id="kpiDaysLeft" class="text-lg font-bold text-roseMain">0d</span>
+          <span id="kpiWeddingDateLabel" class="text-[11px] text-berryMuted truncate ml-1">Aug 14, 2027</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 pb-24 md:pb-10">
+    <div id="tabContent"></div>
+  </main>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav id="mobileBottomNav" class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur border-t border-blushBorder shadow-lg pb-safe no-print">
+    <div class="flex items-center overflow-x-auto no-scrollbar px-1 pt-1.5 pb-1 gap-0.5"></div>
+  </nav>
+
+  <!-- AVATAR PHOTO MODAL (CAMERA OR GALLERY) -->
+  <div id="avatarModal" class="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs hidden items-center justify-center p-4 no-print" onclick="if(event.target===this) closeAvatarModal()">
+    <div class="bg-white rounded-2xl max-w-xs w-full shadow-2xl border border-blushBorder p-5 space-y-3 text-center">
+      <h3 class="font-display text-2xl font-bold text-roseDark">Couple Photo</h3>
+      <p class="text-xs text-berryMuted">Choose a photo for Shan &amp; Pop's heart avatar.</p>
+      <label class="block w-full py-2.5 px-4 rounded-xl bg-roseMain text-white font-semibold text-sm cursor-pointer hover:bg-roseDark transition">
+        Take Photo with Camera
+        <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleAvatarUpload(event)" />
+      </label>
+      <label class="block w-full py-2.5 px-4 rounded-xl bg-blushSoft text-roseDark font-semibold text-sm cursor-pointer hover:bg-blushBorder transition">
+        Choose from Gallery
+        <input type="file" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)" />
+      </label>
+      <button onclick="removeAvatarPhoto()" class="w-full py-2 text-xs text-berryMuted hover:text-roseMain font-medium">Reset to Heart Icon</button>
+      <button onclick="closeAvatarModal()" class="w-full py-1.5 text-xs text-berryMuted">Cancel</button>
+    </div>
+  </div>
+
+  <!-- ADD BUDGET ITEM MODAL -->
+  <div id="addBudgetModal" class="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs hidden items-center justify-center p-4 no-print" onclick="if(event.target===this) closeAddBudgetModal()">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-blushBorder p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-2xl font-bold text-roseDark">Add Item</h3>
+        <button onclick="closeAddBudgetModal()" class="p-1.5 rounded-full hover:bg-blushSoft text-berryMuted">✕</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-berryMuted mb-1">Item Name</label>
+          <input id="newBudgetName" type="text" placeholder="Enter item name..." class="w-full rounded-xl border border-blushBorder px-3 py-2 text-sm focus:ring-2 focus:ring-roseMain focus:outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-semibold text-berryMuted mb-1">Estimated Cost</label>
+            <input id="newBudgetCost" type="number" min="0" step="any" placeholder="0" class="w-full rounded-xl border border-blushBorder px-3 py-2 text-sm focus:ring-2 focus:ring-roseMain focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-berryMuted mb-1">Currency</label>
+            <select id="newBudgetCurr" class="w-full rounded-xl border border-blushBorder px-3 py-2 text-sm bg-blush focus:outline-none">
+              <option value="JMD">JMD</option>
+              <option value="USD">USD</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-berryMuted mb-1">Category</label>
+          <select id="newBudgetCategory" onchange="toggleCustomCatInput()" class="w-full rounded-xl border border-blushBorder px-3 py-2 text-sm bg-blush focus:outline-none"></select>
+        </div>
+        <div id="customCatWrap" class="hidden">
+          <label class="block text-xs font-semibold text-berryMuted mb-1">New Category Name</label>
+          <input id="newCustomCategory" type="text" placeholder="e.g., Custom Category" class="w-full rounded-xl border border-blushBorder px-3 py-2 text-sm focus:ring-2 focus:ring-roseMain focus:outline-none" />
+        </div>
+      </div>
+      <div class="flex gap-2 pt-2">
+        <button onclick="closeAddBudgetModal()" class="flex-1 py-2.5 rounded-xl bg-blush text-berry font-semibold text-sm">Cancel</button>
+        <button onclick="saveNewBudgetItem()" class="flex-1 py-2.5 rounded-xl bg-roseMain text-white font-semibold text-sm hover:bg-roseDark shadow-sm">Add Item</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLE EDITOR MODAL (RECEPTION SEATING) -->
+  <div id="tableEditorModal" class="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs hidden items-center justify-center p-4 no-print" onclick="if(event.target===this) closeTableEditor()">
+    <div class="bg-white rounded-2xl max-w-md w-full max-h-[90vh] flex flex-col shadow-2xl border border-blushBorder overflow-hidden">
+      <div class="px-5 py-4 bg-blush border-b border-blushBorder flex items-center justify-between">
+        <h3 class="font-display text-2xl font-bold text-roseDark">Edit Table</h3>
+        <button onclick="closeTableEditor()" class="p-1.5 rounded-full hover:bg-blushSoft text-berryMuted">✕</button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4 flex-1">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-berryMuted mb-1">Table Name / Number</label>
+          <input id="editTableName" type="text" class="w-full rounded-xl border border-blushBorder px-3 py-2 text-sm font-semibold focus:ring-2 focus:ring-roseMain focus:outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-berryMuted mb-1">Shape</label>
+            <div class="flex rounded-xl bg-blush p-1 border border-blushBorder text-xs font-semibold">
+              <button type="button" id="shapeBtnCircle" onclick="setModalTableShape('circle')" class="flex-1 py-1.5 rounded-lg transition">Round</button>
+              <button type="button" id="shapeBtnRect" onclick="setModalTableShape('rectangle')" class="flex-1 py-1.5 rounded-lg transition">Rect</button>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-berryMuted mb-1">Seats (2–20)</label>
+            <input id="editTableSeats" type="number" min="2" max="20" onchange="renderSeatInputs(this.value)" class="w-full rounded-xl border border-blushBorder px-3 py-2 text-sm font-bold text-center focus:ring-2 focus:ring-roseMain focus:outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-berryMuted mb-1.5">Names in Seats</label>
+          <div id="seatInputsList" class="space-y-1.5"></div>
+        </div>
+      </div>
+      <div class="px-5 py-3.5 bg-blush border-t border-blushBorder flex items-center justify-between gap-2">
+        <button onclick="deleteEditingTable()" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-roseDark bg-white border border-blushBorder hover:bg-blushSoft">Remove Table</button>
+        <button onclick="saveTableEditor()" class="px-5 py-2 rounded-xl text-sm font-semibold text-white bg-roseMain hover:bg-roseDark shadow-sm">Save Table</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RICH NOTES & ATTACHMENTS DRAWER -->
+  <div id="notesDrawerOverlay" class="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs hidden no-print" onclick="if(event.target===this) closeNotesDrawer()">
+    <div class="ml-auto w-full max-w-md h-full bg-blush shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-white border-b border-blushBorder flex items-center justify-between">
+        <div class="min-w-0 pr-2">
+          <div class="text-[10px] uppercase tracking-widest font-semibold text-roseMain">Notes &amp; Attachments</div>
+          <h3 id="notesDrawerTitle" class="font-display text-2xl font-bold text-berry truncate">Item Notes</h3>
+        </div>
+        <button onclick="closeNotesDrawer()" class="p-2 rounded-full hover:bg-blushSoft text-berryMuted">✕</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-5 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-berryMuted mb-1.5">Notes / Assigned To / Changes</label>
+          <textarea id="noteText" rows="4" placeholder="Who is handling this, reminders, changes..." class="w-full rounded-xl border border-blushBorder bg-white px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-roseMain focus:outline-none"></textarea>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-blushBorder p-4 space-y-2.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-roseMain">Contact Card</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input id="noteContactName" type="text" placeholder="Full Name" class="rounded-lg border border-blushBorder px-3 py-2 text-sm focus:ring-2 focus:ring-roseMain focus:outline-none" />
+            <input id="noteContactPhone" type="tel" placeholder="Phone Number" class="rounded-lg border border-blushBorder px-3 py-2 text-sm focus:ring-2 focus:ring-roseMain focus:outline-none" />
+          </div>
+          <input id="noteContactEmail" type="email" placeholder="Email Address" class="w-full rounded-lg border border-blushBorder px-3 py-2 text-sm focus:ring-2 focus:ring-roseMain focus:outline-none" />
+          <input id="noteContactAddress" type="text" placeholder="Address / Location" class="w-full rounded-lg border border-blushBorder px-3 py-2 text-sm focus:ring-2 focus:ring-roseMain focus:outline-none" />
+        </div>
+
+        <div class="bg-white rounded-2xl border border-blushBorder p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-roseMain">Photos</span>
+            <div class="flex items-center gap-1.5">
+              <label class="cursor-pointer px-2.5 py-1 rounded-full bg-roseMain text-white text-[11px] font-semibold hover:bg-roseDark transition">
+                📷 Camera
+                <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleNoteImageUpload(event)" />
+              </label>
+              <label class="cursor-pointer px-2.5 py-1 rounded-full bg-blushSoft text-roseDark text-[11px] font-semibold hover:bg-blushBorder transition">
+                + Gallery
+                <input type="file" accept="image/*" class="hidden" onchange="handleNoteImageUpload(event)" />
+              </label>
+            </div>
+          </div>
+          <div id="noteImagesPreview" class="grid grid-cols-3 gap-2"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-blushBorder p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-roseMain">Audio / Music / Voice Memo</span>
+            <label class="cursor-pointer px-3 py-1 rounded-full bg-blushSoft text-roseDark text-[11px] font-semibold hover:bg-blushBorder transition">
+              + Add Audio
+              <input type="file" accept="audio/*" class="hidden" onchange="handleNoteAudioUpload(event)" />
+            </label>
+          </div>
+          <div id="noteAudiosPreview" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 bg-white border-t border-blushBorder flex items-center justify-between gap-3">
+        <span id="noteLastModified" class="text-[11px] text-berryMuted"></span>
+        <button onclick="saveNotesDrawer()" class="px-5 py-2.5 rounded-full bg-roseMain text-white font-semibold text-sm shadow-sm hover:bg-roseDark transition">Save Notes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS, SYNC & BACKUP MODAL -->
+  <div id="settingsModal" class="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs hidden items-center justify-center p-4 no-print" onclick="if(event.target===this) closeSettingsModal()">
+    <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl border border-blushBorder p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-2xl font-bold text-roseDark">Settings &amp; Backup</h3>
+        <button onclick="closeSettingsModal()" class="p-1.5 rounded-full hover:bg-blushSoft text-berryMuted">✕</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-berryMuted mb-1">Wedding Date</label>
+          <input id="settingsDateInput" type="date" onchange="changeWeddingDate(this.value)" class="w-full rounded-xl border border-blushBorder px-3 py-2 text-sm font-semibold focus:ring-2 focus:ring-roseMain focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-berryMuted mb-1">Exchange Rate (JMD per 1 USD)</label>
+          <input id="settingsRateInput" type="number" step="0.5" min="1" onchange="updateExchangeRate(this.value)" class="w-full rounded-xl border border-blushBorder px-3 py-2 text-sm font-bold focus:ring-2 focus:ring-roseMain focus:outline-none" />
+        </div>
+        <div class="flex items-center justify-between bg-blush rounded-xl p-3 border border-blushBorder">
+          <div>
+            <div class="text-xs font-bold text-berry">Pink &amp; Charcoal Dark Mode</div>
+            <div class="text-[10px] text-berryMuted">Switch between Blush White and Rose Obsidian</div>
+          </div>
+          <button type="button" onclick="toggleDarkPinkTheme()" class="px-3 py-1.5 rounded-full bg-roseMain text-white text-xs font-semibold">Toggle</button>
+        </div>
+        <div class="pt-2 border-t border-blushBorder/70 space-y-2">
+          <button onclick="window.print()" class="w-full py-2.5 rounded-xl bg-roseMain text-white font-semibold text-sm hover:bg-roseDark transition">Print Summary</button>
+          <button onclick="downloadJSONBackup()" class="w-full py-2.5 rounded-xl bg-blushSoft text-roseDark font-semibold text-sm hover:bg-blushBorder transition">Download JSON Backup</button>
+          <label class="block w-full py-2.5 rounded-xl border border-blushBorder text-center text-berry font-semibold text-sm hover:bg-blush cursor-pointer transition">
+            Restore JSON Backup
+            <input type="file" accept=".json" class="hidden" onchange="importJSONBackup(event)" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFLICT RESOLUTION MODAL -->
+  <div id="conflictModal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-roseMain/40 overflow-hidden">
+      <div class="bg-blushSoft px-5 py-4 border-b border-blushBorder">
+        <h3 class="font-display text-2xl font-bold text-roseDark">Sync Conflict Detected</h3>
+        <p class="text-xs text-berryMuted">Two different edits collided. Choose which version to keep.</p>
+      </div>
+      <div class="p-5 space-y-4">
+        <div id="conflictItemTitle" class="text-sm font-semibold text-berry">Item</div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="rounded-xl border-2 border-roseMain bg-blush p-3">
+            <div class="text-[10px] uppercase font-bold text-roseMain">Local</div>
+            <div id="conflictLocalVal" class="text-sm font-medium mt-1"></div>
+            <button onclick="resolveConflict('local')" class="mt-3 w-full py-1.5 rounded-lg bg-roseMain text-white text-xs font-semibold">Keep Local</button>
+          </div>
+          <div class="rounded-xl border-2 border-pink-300 bg-white p-3">
+            <div class="text-[10px] uppercase font-bold text-pink-600">Cloud</div>
+            <div id="conflictRemoteVal" class="text-sm font-medium mt-1"></div>
+            <button onclick="resolveConflict('remote')" class="mt-3 w-full py-1.5 rounded-lg bg-pink-500 text-white text-xs font-semibold">Keep Cloud</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT FIXED ANCHOR REMINDER MODAL -->
+  <div id="editFixedReminderModal" class="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs hidden items-center justify-center p-4 no-print" onclick="if(event.target===this) closeFixedReminderModal()">
+    <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl border border-blushBorder p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-2xl font-bold text-roseDark flex items-center gap-1.5"><span>⚓</span> Edit Reminder</h3>
+        <button onclick="closeFixedReminderModal()" class="p-1.5 rounded-full hover:bg-blushSoft text-berryMuted">✕</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-berryMuted mb-1">Reminder Title</label>
+          <input id="editFixedRemTitle" type="text" class="w-full rounded-xl border border-blushBorder px-3 py-2 text-sm focus:ring-2 focus:ring-roseMain focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-berryMuted mb-1">Fixed Date</label>
+          <input id="editFixedRemDate" type="date" class="w-full rounded-xl border border-blushBorder px-3 py-2 text-sm font-semibold focus:ring-2 focus:ring-roseMain focus:outline-none" />
+        </div>
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button onclick="closeFixedReminderModal()" class="flex-1 py-2.5 rounded-xl bg-blush text-berry font-semibold text-sm">Cancel</button>
+        <button onclick="saveFixedReminderModal()" class="flex-1 py-2.5 rounded-xl bg-roseMain text-white font-semibold text-sm hover:bg-roseDark shadow-sm">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-berry text-white text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-all duration-300 no-print"></div>
+
+  <script>
+    /*************************************************************************
+     * 1. CONSTANTS & WORKBOOK DEFAULT DATA
+     *************************************************************************/
+    const TABS = [
+      { id: 'calendar',  label: 'Timeline', icon: 'M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5' },
+      { id: 'budget',    label: 'Budget',   icon: 'M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z' },
+      { id: 'guests',    label: 'Guests',   icon: 'M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0z' },
+      { id: 'photos',    label: 'Photos',   icon: 'M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z' },
+      { id: 'music',     label: 'Music',    icon: 'M9 9l10.5-3m0 6.553v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 11-.99-3.467l2.31-.66a2.25 2.25 0 001.632-2.163zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 01-.99-3.467l2.31-.66A2.25 2.25 0 009 15.553z' },
+      { id: 'flowers',   label: 'Flowers',  icon: 'M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z' },
+      { id: 'seating',   label: 'Seating',  icon: 'M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z' }
+    ];
+
+    const DEFAULT_CHECKLIST = [
+      { phase: '6+ Months Ahead', offsetDays: -180, tasks: [
+        'Think about the type of wedding you want and time of year', 'Set budget', 'Hire wedding coordinator, if desired',
+        'Compile guest list, and organize addresses', 'Finalize wedding date', 'Reserve ceremony and reception sites',
+        'Choose attendants', 'Order dress and accessories', 'Book officiant', 'Book caterer', 'Order wedding cake',
+        'Book florist', 'Book music for ceremony and reception', 'Book photographer and videographer',
+        'Plan and book honeymoon', 'Send save-the-date cards, if using'
+      ]},
+      { phase: '4–6 Months Ahead', offsetDays: -135, tasks: [
+        'Reserve rental equipment (tables, chairs, tents)', 'Arrange transportation for the wedding day',
+        'Order stationery, invitations, and thank-you notes', 'Register for gifts', 'Purchase wedding rings',
+        'Buy stockings and special lingerie', 'Choose favors', 'Book room for wedding night',
+        'Choose gifts for wedding party', 'Reserve accommodations for out-of-town guests',
+        'Sign up for dance lessons', "Purchase or reserve groom's attire", "Choose attendants' attire"
+      ]},
+      { phase: '2–4 Months Ahead', offsetDays: -90, tasks: [
+        'Discuss details of menu with caterer', 'Discuss service with officiant', 'Choose readings for ceremony',
+        'Write your wedding vows', 'Schedule rehearsal time and rehearsal dinner',
+        'Try out makeup and hairstyle', 'Mail invitations', 'Write thank-you notes as gifts arrive'
+      ]},
+      { phase: '1–2 Months Ahead', offsetDays: -45, tasks: [
+        'Buy guest book', 'Have programs printed', 'Make blood test appointments if required',
+        'Obtain marriage license & certified copies', 'Prepare name-change documents if needed',
+        'Send change-of-address info', 'Contact newspapers about wedding announcement'
+      ]},
+      { phase: '2 Weeks Ahead', offsetDays: -14, tasks: [
+        'Have final dress fitting', 'Begin seating plan & write place cards', 'Notify caterer of guest count',
+        'Write toasts', 'Address announcements', 'Break in wedding shoes at home',
+        'Designate someone to look after your home', 'Deliver welcome notes to hotel guests'
+      ]},
+      { phase: '1 Week Ahead', offsetDays: -7, tasks: [
+        'Finalize seating plan', 'Assign responsibilities to wedding party', 'Pick up dress',
+        'Confirm details with caterer', 'Confirm honeymoon arrangements & share itinerary', 'Pack for honeymoon'
+      ]},
+      { phase: '1 Day Ahead', offsetDays: -1, tasks: [
+        'Update caterer with final guest & vendor meal counts', 'Confirm transportation',
+        'Give announcements to attendant for mailing', 'Manicure and pedicure',
+        'Rehearse ceremony', 'Hold rehearsal dinner & give party gifts', 'Prepare tip & payment envelopes'
+      ]},
+      { phase: 'Wedding Day', offsetDays: 0, tasks: ['Relax, and enjoy yourselves!'] }
+    ];
+
+    const DEFAULT_BUDGET = [
+      { id: 'reception', name: 'Reception & Ceremony', items: ['Marriage license', 'Ceremony location fee', "Officiant's fee", 'Reception-site fee', 'Food', 'Cake', 'Bar', 'Rentals', "Guests' transportation and parking", "Couple's transportation", 'Tips and coat check'] },
+      { id: 'flowers', name: 'Flowers', items: ['Ceremony decorations', "Maid of honor's and bridesmaids' bouquets", "Bride's bouquet", "Flower girl's accessories", 'Corsages', 'Boutonnieres', 'Reception centerpieces'] },
+      { id: 'photography', name: 'Photography', items: ["Photographer's fee", 'Engagement portrait', 'Wedding album', "Parents' albums", 'Additional prints', 'Videography'] },
+      { id: 'attire', name: 'Attire', items: ["Bride's dress and decorations", 'Headpiece and veil', "Bride's shoes", 'Lingerie', 'Jewelry and accessories', 'Hair and makeup', "Groom's tuxedo or suit", "Groom's shoes", "Groom's accessories", "Bride's and groom's rings"] },
+      { id: 'music', name: 'Music', items: ['Ceremony music', 'Cocktail-hour music', 'Reception music'] },
+      { id: 'stationery', name: 'Stationery', items: ['Save-the-date cards', 'Invitations and envelopes', 'Programs', 'Seating cards, place cards, and menu cards', 'Thank-you notes', 'Postage', 'Calligraphy', 'Announcements'] },
+      { id: 'extras', name: 'Extras, Favors & Gifts', items: ["Maid of honor's gift", "Bridesmaids' gifts", "Best man's gift", "Groomsmen's gifts", "Child attendants' gifts", "Bride's parents' gifts", "Groom's parents' gifts", 'Guest-room gifts', 'Favors', 'Ring pillow', 'Guest book'] }
+    ];
+
+    const DEFAULT_PHOTOS = {
+      'Prewedding': ['Bride and attendants getting ready', 'Groom and attendants getting ready', 'Mother or maid of honor helping bride get ready', 'Bride leaving for ceremony', 'Groom leaving for ceremony', 'Reception site being set up', 'Wedding programs'],
+      'Portraits': ['Bride', 'Bride, with detail of back of dress', 'Groom', 'Bride and groom', "Bride with parents", "Groom with parents", 'Bride and groom with both sets of parents', 'Groom with best man', 'Bride with maid of honor', 'Entire wedding party'],
+      'Ceremony': ['Ceremony site, with guests arriving', 'Both sets of parents entering', 'Groom awaiting bride', 'Bride walking down the aisle', 'Wedding kiss', 'Signing of wedding certificate', "Hands displaying rings"],
+      'Reception': ['Guests at cocktail hour', 'Centerpieces', 'Wedding cake', "Couple's first dance", 'Bride dancing with father', 'Groom dancing with mother', 'Toasts', 'Cutting the cake', 'Couple departing']
+    };
+
+    const DEFAULT_MUSIC = {
+      'Ceremony': ['Prelude', 'Processional', 'Ceremony', 'Recessional'],
+      'Reception': ['Cocktail hour', "Couple's first dance", "Bride & father's dance", "Groom & mother's dance", "Guests' first dance", 'Dinner', 'Dancing', 'Cake cutting', 'Last dance', '"Don\'t Play" list'],
+      'Other': ['Announcements, dedications, and toasts']
+    };
+
+    const DEFAULT_FLOWERS = {
+      'Wedding Party': ["Bride's bouquet", "Bride's headpiece", "Maid of honor's bouquet", "Bridesmaids' bouquets", "Flower girl's basket", "Groom's boutonniere", "Groomsmen's boutonnieres", "Mothers' corsages", "Fathers' boutonnieres"],
+      'Ceremony': ['Aisle runner', 'Pew or chair decorations', 'Altar arrangements', 'Candles and holders'],
+      'Reception': ['Entryway arrangements', 'Bar decorations', 'Dining-table centerpieces', 'Sweetheart chair decorations', 'Cake-table decorations']
+    };
+
+    const SEASONAL_FLOWERS = {
+      'Year-round': ['Calla lily', 'Carnation', 'Freesia', 'Gardenia', 'Lily', 'Orchid', 'Ranunculus', 'Rose', 'Stephanotis'],
+      'Spring': ['Cherry blossom', 'Daffodil', 'Hydrangea', 'Lilac', 'Peony', 'Sweet pea', 'Tulip'],
+      'Summer': ['Dahlia', 'Daisy', 'Delphinium', 'Garden rose', 'Gladiolus', 'Marigold', 'Snapdragon', 'Zinnia'],
+      'Fall': ['Autumn leaves', 'Chrysanthemum', 'Dahlia', 'Seasonal berries', 'Sunflower'],
+      'Winter': ['Amaryllis', 'Anemone', 'Evergreen', 'Paper-white', 'Poinsettia']
+    };
+
+    /*************************************************************************
+     * 2. STATE & STORAGE
+     *************************************************************************/
+    const STORAGE_KEY = 'shan_pop_wedding_v2';
+    let activeTab = 'calendar';
+    let calendarMonth = new Date(2027, 7, 1);
+    let currentNoteKey = null;
+    let editingTableId = null;
+    let modalTableShape = 'circle';
+    let pendingConflict = null;
+    let editingFixedReminderId = null;
+
+    function createInitialState() {
+      const checklist = [];
+      let cid = 1;
+      DEFAULT_CHECKLIST.forEach(g => {
+        g.tasks.forEach(text => {
+          checklist.push({ id: `c_${cid++}`, phase: g.phase, offsetDays: g.offsetDays, text, done: false, updatedAt: Date.now() });
+        });
+      });
+
+      const budget = [];
+      let bid = 1;
+      DEFAULT_BUDGET.forEach(cat => {
+        cat.items.forEach(name => {
+          budget.push({ id: `b_${bid++}`, categoryId: cat.id, categoryName: cat.name, name, amountJMD: 0, displayCurr: 'JMD', updatedAt: Date.now() });
+        });
+      });
+
+      const photos = [];
+      let pid = 1;
+      Object.entries(DEFAULT_PHOTOS).forEach(([cat, list]) => {
+        list.forEach(shot => photos.push({ id: `p_${pid++}`, category: cat, shot, done: false, updatedAt: Date.now() }));
+      });
+
+      const music = [];
+      let mid = 1;
+      Object.entries(DEFAULT_MUSIC).forEach(([cat, list]) => {
+        list.forEach(moment => music.push({ id: `m_${mid++}`, category: cat, moment, song: '', artist: '', time: '', updatedAt: Date.now() }));
+      });
+
+      const flowers = [];
+      let fid = 1;
+      Object.entries(DEFAULT_FLOWERS).forEach(([cat, list]) => {
+        list.forEach(item => flowers.push({ id: `f_${fid++}`, category: cat, item, description: '', updatedAt: Date.now() }));
+      });
+
+      // Pre-populated guest list from Wedding Venue.docx (Target: 35 persons)
+      const docxGuests = [
+        ['Mom', 'Groom'], ['Ayeisha', 'Groom'], ['Hasani', 'Groom'], ['Keri', 'Groom'],
+        ['Uncle Don', 'Groom'], ['Aunt Joe', 'Groom'], ['Rashidi', 'Groom'], ['Hamidi', 'Groom'],
+        ['Nordia', 'Groom'], ['Aunty Marcia?', 'Groom'], ['Aunt Majorie?', 'Groom'], ['Niara', 'Groom'],
+        ['Nzuri', 'Groom'], ['Beryl', 'Groom'], ['Delroy?', 'Groom'], ['Kevin', 'Groom'], ['Kayla', 'Groom'],
+        ['Mother', 'Bride'], ['Father', 'Bride'], ['Amber', 'Bride'], ['Bro Green', 'Bride'],
+        ['Twice', 'Bride'], ['Duke', 'Bride'], ['Prince', 'Bride'], ['Sandy', 'Bride'],
+        ['Vernon', 'Bride'], ['Marsena', 'Bride'], ['Hyslop', 'Bride'], ['Ms. Malcolm', 'Bride'],
+        ['Mr. Doyle', 'Bride'], ['Nessa', 'Bride'], ['Alisson', 'Bride'], ['Taniesha 1', 'Bride'],
+        ['Taniesha 2', 'Bride'], ['Jhuan', 'Bride'], ['Carleen', 'Bride'], ['Willow', 'Bride'], ['Christine', 'Bride'],
+        ['Nadine nurse', 'Both'], ['Mrs. Williams', 'Both'], ['S. Thompson', 'Both'], ['Chedene', 'Both']
+      ];
+      const guests = docxGuests.map(([name, side], idx) => ({
+        id: `g_docx_${idx + 1}`,
+        name,
+        side,
+        phone: '',
+        email: '',
+        address: '',
+        count: 1,
+        gift: '',
+        saveTheDate: false,
+        invited: false,
+        rsvp: false,
+        thankYou: false,
+        updatedAt: Date.now()
+      }));
+
+      // Fixed anchor reminders (stay on their exact date even if weddingDate shifts)
+      const fixedReminders = [
+        { id: 'fix_1', title: 'Compare Venues: Dreams Hotel, Hyatt, Palm Terrace, Wharf House', date: '2027-02-21', done: false, updatedAt: Date.now() },
+        { id: 'fix_2', title: 'Confirm Pier 1 Catering & Menu (Chicken/Fish - ask Aunt Joe, Mashed Potato, Rice & Peas, Beef/Veg Soup)', date: '2027-05-21', done: false, updatedAt: Date.now() },
+        { id: 'fix_3', title: 'Confirm Saxophonist – 2 hours (contact on phone)', date: '2027-07-21', done: false, updatedAt: Date.now() }
+      ];
+
+      const venueNotesKey = 'venue_docx_brief';
+      const notes = {
+        [venueNotesKey]: {
+          text: [
+            'Planned Date: August 21, 2027 | Guest List Target: 35 persons',
+            'Venues: Dreams Hotel, Hyatt, Palm Terrace, Wharf House',
+            'Catering: Pier 1 Catering',
+            'Music: Saxophonist – 2 hours (contact on phone)',
+            'Menu: Protein – Chicken, Fish (ask Aunt Joe what she wants) | Sides – Mashed potato, Rice and peas | Appetizers – Soup (beef, vegetable)'
+          ].join('\n'),
+          contact: { name: 'Pier 1 Catering / Saxophonist', phone: '', email: '', address: 'Montego Bay' },
+          images: [],
+          audios: [],
+          updatedAt: Date.now()
+        }
+      };
+
+      return {
+        theme: 'light',
+        weddingDate: '2027-08-21',
+        targetGuestCount: 35,
+        exchangeRate: 170,
+        grandTotalCurr: 'JMD',
+        avatarPhoto: '',
+        categories: DEFAULT_BUDGET.map(c => ({ id: c.id, name: c.name })),
+        checklist,
+        fixedReminders,
+        budget,
+        guests,
+        photos,
+        music,
+        flowers,
+        tables: [
+          { id: 't_head', name: 'Head Table', shape: 'rectangle', seats: 6, x: 35, y: 12, names: ['Shan', 'Pop', '', '', '', ''] },
+          { id: 't_1', name: 'Table 1', shape: 'circle', seats: 8, x: 18, y: 48, names: Array(8).fill('') },
+          { id: 't_2', name: 'Table 2', shape: 'circle', seats: 8, x: 64, y: 48, names: Array(8).fill('') }
+        ],
+        notes
+      };
+    }
+
+    function applyTheme() {
+      const isDark = state.theme === 'dark-pink';
+      document.documentElement.classList.toggle('dark-pink', isDark);
+      const icon = document.getElementById('themeToggleIcon');
+      if (icon) icon.textContent = isDark ? '☀️' : '🌙';
+    }
+    function toggleDarkPinkTheme() {
+      state.theme = state.theme === 'dark-pink' ? 'light' : 'dark-pink';
+      applyTheme();
+      saveState();
+      showToast(state.theme === 'dark-pink' ? 'Pink & Charcoal Dark Mode enabled' : 'Pink & White Light Mode enabled');
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed.fixedReminders)) parsed.fixedReminders = [];
+          if (!parsed.theme) parsed.theme = 'light';
+          if (!parsed.targetGuestCount) parsed.targetGuestCount = 35;
+          return parsed;
+        }
+      } catch (e) {}
+      return createInitialState();
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Storage almost full — try smaller photos');
+      }
+      updateHeaderAndKPIs();
+    }
+
+    /*************************************************************************
+     * 3. HELPERS
+     *************************************************************************/
+    function escapeHtml(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0', 'pointer-events-none');
+      setTimeout(() => t.classList.add('opacity-0', 'pointer-events-none'), 2500);
+    }
+    function getDueDate(offsetDays) {
+      const p = state.weddingDate.split('-').map(Number);
+      const d = new Date(p[0], p[1] - 1, p[2]);
+      d.setDate(d.getDate() + offsetDays);
+      return d;
+    }
+    function fmtDate(d) {
+      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+    function fmtMoney(jmdVal, curr) {
+      const rate = Number(state.exchangeRate) || 170;
+      const v = Number(jmdVal) || 0;
+      if (curr === 'USD') {
+        return 'US$' + (v / rate).toLocaleString(undefined, { maximumFractionDigits: 2 });
+      }
+      return 'J$' + Math.round(v).toLocaleString();
+    }
+    function hasNoteData(id) {
+      const n = state.notes[id];
+      return n && (n.text || n.contact?.name || (n.images && n.images.length) || (n.audios && n.audios.length));
+    }
+
+    /*************************************************************************
+     * 4. HEADER, AVATAR & KPIs
+     *************************************************************************/
+    function updateHeaderAndKPIs() {
+      // Avatar
+      const img = document.getElementById('headerAvatarImg');
+      const heart = document.getElementById('headerHeartSvg');
+      if (state.avatarPhoto) {
+        img.src = state.avatarPhoto;
+        img.classList.remove('hidden');
+        heart.classList.add('hidden');
+      } else {
+        img.classList.add('hidden');
+        heart.classList.remove('hidden');
+      }
+
+      // Countdown
+      const p = state.weddingDate.split('-').map(Number);
+      const wDate = new Date(p[0], p[1] - 1, p[2]);
+      const now = new Date(); now.setHours(0, 0, 0, 0);
+      const daysLeft = Math.ceil((wDate - now) / 86400000);
+      const months = Math.max(0, Math.floor(daysLeft / 30.44));
+      const remDays = Math.max(0, Math.round(daysLeft - months * 30.44));
+      document.getElementById('countdownText').textContent = daysLeft > 0 ? `${months} mo, ${remDays} days to go` : daysLeft === 0 ? "It's your wedding day!" : `${Math.abs(daysLeft)} days married!`;
+      document.getElementById('kpiDaysLeft').textContent = daysLeft > 0 ? `${daysLeft}d` : '0d';
+      document.getElementById('kpiWeddingDateLabel').textContent = fmtDate(wDate);
+
+      // Checklist KPI
+      const done = state.checklist.filter(i => i.done).length;
+      const total = state.checklist.length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('kpiChecklist').textContent = `${pct}%`;
+      document.getElementById('kpiChecklistCount').textContent = `${done}/${total}`;
+      document.getElementById('kpiChecklistBar').style.width = `${pct}%`;
+
+      // Budget KPI
+      const sumJmd = state.budget.reduce((s, i) => s + (Number(i.amountJMD) || 0), 0);
+      document.getElementById('kpiBudgetTotal').textContent = fmtMoney(sumJmd, state.grandTotalCurr);
+      document.getElementById('kpiBudgetRate').textContent = `1 USD = ${state.exchangeRate} JMD`;
+
+      // Guests KPI
+      const rsvps = state.guests.filter(g => g.rsvp).length;
+      const attending = state.guests.reduce((s, g) => s + (Number(g.count) || 1), 0);
+      document.getElementById('kpiGuestsTotal').textContent = attending;
+      document.getElementById('kpiRsvp').textContent = `${rsvps} RSVP`;
+    }
+
+    function openAvatarModal() { const m = document.getElementById('avatarModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+    function closeAvatarModal() { const m = document.getElementById('avatarModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function handleAvatarUpload(e) {
+      const file = e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas');
+          const s = Math.min(1, 240 / Math.max(img.width, img.height));
+          c.width = img.width * s; c.height = img.height * s;
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          state.avatarPhoto = c.toDataURL('image/jpeg', 0.8);
+          saveState();
+          closeAvatarModal();
+          showToast('Couple photo updated!');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+    function removeAvatarPhoto() { state.avatarPhoto = ''; saveState(); closeAvatarModal(); showToast('Reset to heart icon'); }
+
+    function changeWeddingDate(val) {
+      if (!val) return;
+      state.weddingDate = val;
+      const p = val.split('-').map(Number);
+      calendarMonth = new Date(p[0], p[1] - 1, 1);
+      saveState();
+      renderTab();
+      showToast('Wedding date updated — all due dates recalculated!');
+    }
+    function updateExchangeRate(val) {
+      const n = Number(val);
+      if (n > 0) {
+        state.exchangeRate = n;
+        saveState();
+        renderTab();
+        showToast(`Rate updated: 1 USD = ${n} JMD`);
+      }
+    }
+
+    /*************************************************************************
+     * 5. NAVIGATION
+     *************************************************************************/
+    function renderNavs() {
+      document.getElementById('desktopTabs').innerHTML = TABS.map(t => {
+        const a = activeTab === t.id;
+        return `<button onclick="switchTab('${t.id}')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${a ? 'bg-roseMain text-white shadow-sm' : 'text-berryMuted hover:bg-blushSoft hover:text-roseDark'}">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="${t.icon}"/></svg>${t.label}
+        </button>`;
+      }).join('');
+
+      document.querySelector('#mobileBottomNav > div').innerHTML = TABS.map(t => {
+        const a = activeTab === t.id;
+        return `<button onclick="switchTab('${t.id}')" class="flex flex-col items-center justify-center min-w-[54px] flex-1 px-1 py-1 rounded-xl transition ${a ? 'text-roseMain bg-blushSoft' : 'text-berryMuted'}">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="${a ? '2.2' : '1.7'}" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="${t.icon}"/></svg>
+          <span class="text-[10px] font-semibold mt-0.5">${t.label}</span>
+        </button>`;
+      }).join('');
+    }
+    function switchTab(id) { activeTab = id; renderNavs(); renderTab(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    function renderTab() {
+      const el = document.getElementById('tabContent');
+      if (activeTab === 'calendar') el.innerHTML = renderCalendarAndChecklistTab();
+      else if (activeTab === 'budget') el.innerHTML = renderBudgetTab();
+      else if (activeTab === 'guests') el.innerHTML = renderGuestsTab();
+      else if (activeTab === 'photos') el.innerHTML = renderPhotosTab();
+      else if (activeTab === 'music') el.innerHTML = renderMusicTab();
+      else if (activeTab === 'flowers') el.innerHTML = renderFlowersTab();
+      else if (activeTab === 'seating') { el.innerHTML = renderSeatingTab(); bindTableDragging(); }
+    }
+
+    /*************************************************************************
+     * 6. TAB 1: TIMELINE & CALENDAR (WITH IN-TAB DATE PICKER)
+     *************************************************************************/
+    function renderCalendarAndChecklistTab() {
+      const y = calendarMonth.getFullYear();
+      const m = calendarMonth.getMonth();
+      const mName = calendarMonth.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+      const firstDay = new Date(y, m, 1).getDay();
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+
+      const dueMap = {};
+      state.checklist.forEach(item => {
+        const d = getDueDate(item.offsetDays);
+        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        (dueMap[key] = dueMap[key] || []).push(item);
+      });
+      (state.fixedReminders || []).forEach(rem => {
+        if (!rem.date) return;
+        (dueMap[rem.date] = dueMap[rem.date] || []).push({ ...rem, isFixed: true });
+      });
+
+      const cells = [];
+      for (let i = 0; i < firstDay; i++) cells.push(`<div class="h-14 rounded-lg bg-blush/40"></div>`);
+      for (let day = 1; day <= daysInMonth; day++) {
+        const key = `${y}-${String(m + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const items = dueMap[key] || [];
+        const isWedding = key === state.weddingDate;
+        const hasAnchor = items.some(it => it.isFixed);
+        cells.push(`
+          <button onclick="selectCalendarDate('${key}')" class="h-14 rounded-lg border p-1 text-left flex flex-col justify-between transition ${isWedding ? 'bg-roseMain text-white border-roseDark' : 'bg-white border-blushBorder/70 hover:border-roseSoft'}">
+            <span class="text-[11px] font-bold">${day} ${hasAnchor ? '⚓' : ''}</span>
+            ${items.length ? `<span class="text-[9px] px-1 rounded-full self-start font-semibold ${isWedding ? 'bg-white/25 text-white' : 'bg-blushSoft text-roseDark'}">${items.length}</span>` : ''}
+          </button>
+        `);
+      }
+
+      const phases = [...new Set(state.checklist.map(c => c.phase))];
+
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-display text-3xl font-bold text-roseDark">Timeline &amp; Calendar</h2>
+            <p class="text-xs text-berryMuted">Change your wedding date below to recalculate relative tasks; fixed ⚓ reminders stay anchored.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="requestPhoneNotifications()" class="px-3 py-2 rounded-2xl bg-blushSoft border border-roseSoft/60 text-roseDark text-xs font-bold hover:bg-blushBorder transition">
+              🔔 Phone Reminders
+            </button>
+            <label class="flex items-center gap-2 bg-white border-2 border-roseSoft/60 rounded-2xl px-3.5 py-2 shadow-sm">
+              <span class="text-xs font-bold uppercase tracking-wider text-roseMain">Wedding Date:</span>
+              <input type="date" value="${state.weddingDate}" onchange="changeWeddingDate(this.value)" class="font-bold text-sm text-berry focus:outline-none bg-transparent cursor-pointer" />
+            </label>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-blushBorder p-4 shadow-xs mb-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-xl font-bold text-roseDark flex items-center gap-1.5">
+              <span>⚓</span> Fixed Anchor Reminders
+            </h3>
+            <span class="text-[11px] text-berryMuted">Unaffected by wedding date changes</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input id="fixedRemTitle" type="text" placeholder="Fixed reminder (e.g., Venue deposit)..." class="sm:col-span-2 rounded-xl border border-blushBorder px-3 py-2 text-sm focus:ring-2 focus:ring-roseMain focus:outline-none" />
+            <div class="flex gap-2">
+              <input id="fixedRemDate" type="date" value="${state.weddingDate}" class="flex-1 rounded-xl border border-blushBorder px-2.5 py-2 text-xs font-semibold focus:ring-2 focus:ring-roseMain focus:outline-none" />
+              <button onclick="addFixedReminder()" class="px-3.5 py-2 rounded-xl bg-roseMain text-white text-xs font-semibold hover:bg-roseDark shrink-0">+ Add</button>
+            </div>
+          </div>
+          <div class="divide-y divide-blushBorder/50">
+            ${(state.fixedReminders || []).map(rem => `
+              <div class="py-2 flex items-center gap-2.5">
+                <input type="checkbox" ${rem.done ? 'checked' : ''} onchange="toggleFixedReminder('${rem.id}')" class="w-4 h-4 accent-roseMain rounded cursor-pointer shrink-0" />
+                <span class="text-sm shrink-0" title="Fixed Anchor Reminder">⚓</span>
+                <div class="flex-1 min-w-0">
+                  <div class="text-sm font-medium ${rem.done ? 'line-through text-berryMuted' : 'text-berry'}">${escapeHtml(rem.title)}</div>
+                  <div class="text-[11px] text-roseMain font-semibold">${escapeHtml(rem.date)}</div>
+                </div>
+                <button onclick="editFixedReminder('${rem.id}')" class="px-2 py-1 rounded-lg bg-blush text-berry text-[10px] font-bold hover:bg-blushSoft">Edit</button>
+                <button onclick="sendTestPhoneNotification('⚓ ${escapeHtml(rem.title).replace(/'/g, "\\'")}', 'Scheduled for ${rem.date}')" class="px-2 py-1 rounded-lg bg-blushSoft text-roseDark text-[10px] font-bold">Notify</button>
+                <button onclick="deleteFixedReminder('${rem.id}')" class="text-xs text-berryMuted hover:text-roseMain">✕</button>
+              </div>
+            `).join('') || `<div class="py-2 text-xs text-berryMuted italic">No fixed anchor reminders yet.</div>`}
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-blushBorder p-4 shadow-xs mb-5">
+          <div class="flex items-center justify-between mb-3">
+            <button onclick="calendarMonth=new Date(${y},${m-1},1);renderTab()" class="px-3 py-1 rounded-lg bg-blushSoft text-roseDark font-bold text-sm">‹</button>
+            <h3 class="font-display text-2xl font-bold text-roseDark">${mName}</h3>
+            <button onclick="calendarMonth=new Date(${y},${m+1},1);renderTab()" class="px-3 py-1 rounded-lg bg-blushSoft text-roseDark font-bold text-sm">›</button>
+          </div>
+          <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-berryMuted mb-1">
+            <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+          </div>
+          <div class="grid grid-cols-7 gap-1">${cells.join('')}</div>
+          <div id="calDayDetail" class="mt-3"></div>
+        </div>
+
+        <div class="space-y-4">
+          ${phases.map(phase => {
+            const list = state.checklist.filter(c => c.phase === phase);
+            const due = fmtDate(getDueDate(list[0]?.offsetDays ?? 0));
+            return `
+              <div class="bg-white rounded-2xl border border-blushBorder overflow-hidden shadow-xs">
+                <div class="px-4 py-2.5 bg-blushSoft/70 border-b border-blushBorder flex items-center justify-between gap-2">
+                  <h3 class="font-display text-xl font-bold text-roseDark">${phase}</h3>
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-semibold text-roseMain">Target: ${due}</span>
+                    <button onclick="addChecklistItem('${escapeHtml(phase).replace(/'/g, "\\'")}', ${list[0]?.offsetDays ?? 0})" class="px-2.5 py-1 rounded-full bg-roseMain text-white text-[11px] font-semibold hover:bg-roseDark">+ Add</button>
+                  </div>
+                </div>
+                <div class="divide-y divide-blushBorder/50">
+                  ${list.map(item => `
+                    <div class="px-4 py-2.5 flex items-center gap-2.5">
+                      <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleChecklist('${item.id}')" class="w-4 h-4 accent-roseMain rounded cursor-pointer shrink-0" />
+                      <span class="flex-1 text-sm ${item.done ? 'line-through text-berryMuted' : 'text-berry'}">${escapeHtml(item.text)}</span>
+                      <button onclick="editChecklistItem('${item.id}')" class="px-2 py-1 rounded-full text-[11px] font-semibold bg-blush text-berry hover:bg-blushSoft">Edit</button>
+                      <button onclick="openNotesDrawer('${item.id}','${escapeHtml(item.text).replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${hasNoteData(item.id) ? 'bg-roseMain text-white' : 'bg-blush text-berryMuted hover:bg-blushSoft'}">Notes</button>
+                      <button onclick="deleteChecklistItem('${item.id}')" class="text-xs text-berryMuted hover:text-roseMain px-1">✕</button>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+    function selectCalendarDate(key) {
+      const tasks = [];
+      state.checklist.forEach(item => {
+        const d = getDueDate(item.offsetDays);
+        const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        if (k === key) tasks.push(item);
+      });
+      (state.fixedReminders || []).forEach(rem => {
+        if (rem.date === key) tasks.push({ ...rem, text: '⚓ ' + rem.title, isFixed: true });
+      });
+      const box = document.getElementById('calDayDetail');
+      if (!tasks.length) { box.innerHTML = `<div class="p-3 rounded-xl bg-blush text-xs text-berryMuted">No reminders due on ${key}.</div>`; return; }
+      box.innerHTML = `<div class="p-3 rounded-xl bg-blush border border-blushBorder space-y-2">
+        <div class="text-xs font-bold text-roseDark">Reminders on ${key}</div>
+        ${tasks.map(t => `<div class="flex items-center gap-2 text-xs">
+          <input type="checkbox" ${t.done ? 'checked' : ''} onchange="${t.isFixed ? `toggleFixedReminder('${t.id}')` : `toggleChecklist('${t.id}')`};selectCalendarDate('${key}')" class="accent-roseMain" />
+          <span class="flex-1 ${t.done ? 'line-through text-berryMuted' : ''}">${escapeHtml(t.text)}</span>
+        </div>`).join('')}
+      </div>`;
+    }
+    function toggleChecklist(id) {
+      const i = state.checklist.find(x => x.id === id);
+      if (i) { i.done = !i.done; i.updatedAt = Date.now(); saveState(); renderTab(); }
+    }
+    function addFixedReminder() {
+      const title = document.getElementById('fixedRemTitle').value.trim();
+      const date = document.getElementById('fixedRemDate').value;
+      if (!title || !date) { showToast('Enter a reminder and date'); return; }
+      state.fixedReminders = state.fixedReminders || [];
+      state.fixedReminders.unshift({ id: 'fix_' + Date.now(), title, date, done: false, updatedAt: Date.now() });
+      saveState();
+      renderTab();
+      showToast('⚓ Fixed reminder anchored!');
+    }
+    function toggleFixedReminder(id) {
+      const r = (state.fixedReminders || []).find(x => x.id === id);
+      if (r) { r.done = !r.done; r.updatedAt = Date.now(); saveState(); renderTab(); }
+    }
+    function editFixedReminder(id) {
+      const r = (state.fixedReminders || []).find(x => x.id === id);
+      if (!r) return;
+      editingFixedReminderId = id;
+      document.getElementById('editFixedRemTitle').value = r.title || '';
+      document.getElementById('editFixedRemDate').value = r.date || state.weddingDate;
+      const m = document.getElementById('editFixedReminderModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      document.getElementById('editFixedRemTitle').focus();
+    }
+    function closeFixedReminderModal() {
+      const m = document.getElementById('editFixedReminderModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+      editingFixedReminderId = null;
+    }
+    function saveFixedReminderModal() {
+      if (!editingFixedReminderId) return;
+      const r = (state.fixedReminders || []).find(x => x.id === editingFixedReminderId);
+      if (!r) return;
+      const nextTitle = document.getElementById('editFixedRemTitle').value.trim();
+      const nextDate = document.getElementById('editFixedRemDate').value;
+      if (!nextTitle) {
+        showToast('Please enter a reminder title');
+        return;
+      }
+      r.title = nextTitle;
+      if (nextDate) r.date = nextDate;
+      r.updatedAt = Date.now();
+      saveState();
+      closeFixedReminderModal();
+      renderTab();
+      showToast('⚓ Fixed reminder updated!');
+    }
+    function addChecklistItem(phase, offsetDays) {
+      const text = prompt(`Add reminder to "${phase}":`);
+      if (!text || !text.trim()) return;
+      state.checklist.push({ id: 'c_' + Date.now(), phase, offsetDays, text: text.trim(), done: false, updatedAt: Date.now() });
+      saveState();
+      renderTab();
+      showToast('Reminder added!');
+    }
+    function editChecklistItem(id) {
+      const item = state.checklist.find(x => x.id === id);
+      if (!item) return;
+      const text = prompt('Edit reminder:', item.text);
+      if (text === null || !text.trim()) return;
+      item.text = text.trim();
+      item.updatedAt = Date.now();
+      saveState();
+      renderTab();
+      showToast('Reminder updated!');
+    }
+    function deleteChecklistItem(id) {
+      state.checklist = state.checklist.filter(x => x.id !== id);
+      saveState();
+      renderTab();
+      showToast('Reminder removed');
+    }
+    function deleteFixedReminder(id) {
+      state.fixedReminders = (state.fixedReminders || []).filter(x => x.id !== id);
+      saveState();
+      renderTab();
+    }
+    async function requestPhoneNotifications() {
+      if (!('Notification' in window)) {
+        showToast('Notifications not supported in this browser — using in-app alerts.');
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        sendTestPhoneNotification("Shan & Pop's Big Day", `Wedding countdown active for ${state.weddingDate}.`);
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      if (perm === 'granted') {
+        sendTestPhoneNotification("Shan & Pop's Big Day", 'Phone reminders are enabled!');
+      } else {
+        showToast('Permission not granted — in-app reminders will still appear.');
+      }
+    }
+    function sendTestPhoneNotification(title, body) {
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification(title, { body });
+          showToast('Notification sent');
+          return;
+        } catch (e) {}
+      }
+      showToast(`${title} — ${body}`);
+    }
+
+    /*************************************************************************
+     * 7. TAB 2: BUDGET PLANNER (SLIDING PER-ITEM JMD/USD + ADD ITEM MODAL)
+     *************************************************************************/
+    function renderBudgetTab() {
+      const grandJmd = state.budget.reduce((s, i) => s + (Number(i.amountJMD) || 0), 0);
+      const isGrandUsd = state.grandTotalCurr === 'USD';
+      const rate = Number(state.exchangeRate) || 170;
+
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-display text-3xl font-bold text-roseDark">Budget Planner</h2>
+            <p class="text-xs text-berryMuted">Slide any item or the Grand Total between JMD and USD. Rate: 1 USD = ${rate} JMD.</p>
+          </div>
+          <button onclick="openAddBudgetModal()" class="px-4 py-2 rounded-full bg-roseMain text-white text-xs font-semibold shadow-sm hover:bg-roseDark transition">+ Add Item</button>
+        </div>
+
+        <div class="bg-gradient-to-r from-roseDark to-roseMain text-white rounded-2xl p-4 sm:p-5 mb-5 shadow-md flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] uppercase tracking-wider text-pink-100">Grand Total</div>
+            <div class="font-display text-3xl sm:text-4xl font-bold">${fmtMoney(grandJmd, state.grandTotalCurr)}</div>
+            <div class="text-xs text-pink-100 mt-0.5">Equivalent: ${fmtMoney(grandJmd, isGrandUsd ? 'JMD' : 'USD')}</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-pink-100">Total Currency:</span>
+            <button type="button" onclick="toggleGrandTotalCurr()" class="curr-switch ${isGrandUsd ? 'is-usd' : ''}" aria-label="Toggle Grand Total Currency">
+              <div class="curr-switch-thumb"></div>
+              <span class="lbl-jmd">JMD</span>
+              <span class="lbl-usd">USD</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          ${state.categories.map(cat => {
+            const items = state.budget.filter(b => b.categoryId === cat.id);
+            if (!items.length) return '';
+            const subJmd = items.reduce((s, i) => s + (Number(i.amountJMD) || 0), 0);
+            return `
+              <div class="bg-white rounded-2xl border border-blushBorder overflow-hidden shadow-xs">
+                <div class="px-4 py-2.5 bg-blushSoft/70 border-b border-blushBorder flex items-center justify-between">
+                  <h3 class="font-display text-xl font-bold text-roseDark">${escapeHtml(cat.name)}</h3>
+                  <span class="text-xs font-bold text-roseMain">Subtotal: ${fmtMoney(subJmd, state.grandTotalCurr)}</span>
+                </div>
+                <div class="divide-y divide-blushBorder/50">
+                  ${items.map(item => {
+                    const isUsd = item.displayCurr === 'USD';
+                    const shownVal = isUsd ? Number(((Number(item.amountJMD) || 0) / rate).toFixed(2)) : Math.round(Number(item.amountJMD) || 0);
+                    return `
+                      <div class="p-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5">
+                        <div class="flex-1 min-w-[160px]">
+                          <div class="text-sm font-medium text-berry">${escapeHtml(item.name)}</div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                          <input type="number" min="0" step="any" value="${shownVal || ''}" placeholder="0" onchange="updateBudgetAmount('${item.id}', this.value)" class="w-28 rounded-xl border border-blushBorder px-2.5 py-1.5 text-sm font-semibold text-right focus:ring-2 focus:ring-roseMain focus:outline-none" />
+                          <button type="button" onclick="toggleItemCurr('${item.id}')" class="curr-switch ${isUsd ? 'is-usd' : ''}" title="Switch JMD/USD">
+                            <div class="curr-switch-thumb"></div>
+                            <span class="lbl-jmd">JMD</span>
+                            <span class="lbl-usd">USD</span>
+                          </button>
+                          <button onclick="editBudgetItem('${item.id}')" class="px-2 py-1.5 rounded-full text-[11px] font-semibold bg-blush text-berry hover:bg-blushSoft">Edit</button>
+                          <button onclick="openNotesDrawer('${item.id}','${escapeHtml(item.name).replace(/'/g, "\\'")}')" class="px-2.5 py-1.5 rounded-full text-[11px] font-semibold ${hasNoteData(item.id) ? 'bg-roseMain text-white' : 'bg-blush text-berryMuted hover:bg-blushSoft'}">Notes</button>
+                          <button onclick="deleteBudgetItem('${item.id}')" class="text-xs text-berryMuted hover:text-roseMain px-1">✕</button>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+    function editBudgetItem(id) {
+      const item = state.budget.find(x => x.id === id);
+      if (!item) return;
+      const name = prompt('Edit budget item name:', item.name);
+      if (name === null || !name.trim()) return;
+      item.name = name.trim();
+      item.updatedAt = Date.now();
+      saveState();
+      renderTab();
+      showToast('Budget item updated!');
+    }
+    function deleteBudgetItem(id) {
+      state.budget = state.budget.filter(x => x.id !== id);
+      saveState();
+      renderTab();
+      showToast('Budget item removed');
+    }
+    function toggleGrandTotalCurr() {
+      state.grandTotalCurr = state.grandTotalCurr === 'USD' ? 'JMD' : 'USD';
+      saveState();
+      renderTab();
+    }
+    function toggleItemCurr(id) {
+      const i = state.budget.find(x => x.id === id);
+      if (i) {
+        i.displayCurr = i.displayCurr === 'USD' ? 'JMD' : 'USD';
+        i.updatedAt = Date.now();
+        saveState();
+        renderTab();
+      }
+    }
+    function updateBudgetAmount(id, val) {
+      const i = state.budget.find(x => x.id === id);
+      if (!i) return;
+      const num = Number(val) || 0;
+      const rate = Number(state.exchangeRate) || 170;
+      i.amountJMD = i.displayCurr === 'USD' ? num * rate : num;
+      i.updatedAt = Date.now();
+      saveState();
+      renderTab();
+    }
+
+    function openAddBudgetModal() {
+      const sel = document.getElementById('newBudgetCategory');
+      sel.innerHTML = state.categories.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('') + `<option value="__NEW__">+ Create New Category</option>`;
+      document.getElementById('newBudgetName').value = '';
+      document.getElementById('newBudgetCost').value = '';
+      document.getElementById('newCustomCategory').value = '';
+      document.getElementById('customCatWrap').classList.add('hidden');
+      const m = document.getElementById('addBudgetModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeAddBudgetModal() {
+      const m = document.getElementById('addBudgetModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function toggleCustomCatInput() {
+      const val = document.getElementById('newBudgetCategory').value;
+      document.getElementById('customCatWrap').classList.toggle('hidden', val !== '__NEW__');
+    }
+    function saveNewBudgetItem() {
+      const name = document.getElementById('newBudgetName').value.trim();
+      if (!name) { showToast('Please enter an item name'); return; }
+      const cost = Number(document.getElementById('newBudgetCost').value) || 0;
+      const curr = document.getElementById('newBudgetCurr').value;
+      let catId = document.getElementById('newBudgetCategory').value;
+      let catName = '';
+      if (catId === '__NEW__') {
+        catName = document.getElementById('newCustomCategory').value.trim();
+        if (!catName) { showToast('Please enter a category name'); return; }
+        catId = 'cat_' + Date.now();
+        state.categories.push({ id: catId, name: catName });
+      } else {
+        const found = state.categories.find(c => c.id === catId);
+        catName = found ? found.name : 'Other';
+      }
+      const rate = Number(state.exchangeRate) || 170;
+      state.budget.push({
+        id: 'b_' + Date.now(),
+        categoryId: catId,
+        categoryName: catName,
+        name,
+        amountJMD: curr === 'USD' ? cost * rate : cost,
+        displayCurr: curr,
+        updatedAt: Date.now()
+      });
+      saveState();
+      closeAddBudgetModal();
+      renderTab();
+      showToast('Item added!');
+    }
+
+    /*************************************************************************
+     * 8. TAB 3: GUEST LIST
+     *************************************************************************/
+    function renderGuestsTab() {
+      const totalAttending = state.guests.reduce((s, g) => s + (Number(g.count) || 1), 0);
+      const target = Number(state.targetGuestCount) || 35;
+      const sides = ['Groom', 'Bride', 'Both'];
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="font-display text-3xl font-bold text-roseDark">Guest List</h2>
+            <p class="text-xs text-berryMuted">Listed: <strong>${totalAttending}</strong> • Planned Target: <strong>${target} persons</strong></p>
+          </div>
+          <button onclick="openNotesDrawer('venue_docx_brief','Venues, Catering & Menu Brief')" class="px-3.5 py-2 rounded-xl bg-blushSoft border border-roseSoft/60 text-roseDark text-xs font-bold hover:bg-blushBorder transition">
+            📋 Venues &amp; Menu Notes
+          </button>
+        </div>
+        <div class="bg-white rounded-2xl border border-blushBorder p-4 mb-4 space-y-2 shadow-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input id="gName" placeholder="Guest Name(s) *" class="rounded-xl border border-blushBorder px-3 py-2 text-sm" />
+            <input id="gPhone" placeholder="Phone" class="rounded-xl border border-blushBorder px-3 py-2 text-sm" />
+            <input id="gEmail" placeholder="Email" class="rounded-xl border border-blushBorder px-3 py-2 text-sm" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+            <input id="gAddress" placeholder="Address" class="sm:col-span-2 rounded-xl border border-blushBorder px-3 py-2 text-sm" />
+            <input id="gCount" type="number" min="1" value="1" class="rounded-xl border border-blushBorder px-3 py-2 text-sm" />
+            <button onclick="addGuest()" class="rounded-xl bg-roseMain text-white font-semibold text-sm py-2">+ Add Guest</button>
+          </div>
+        </div>
+        <div class="space-y-4">
+          ${sides.map(side => {
+            const list = state.guests.filter(g => (g.side || 'Both') === side);
+            return `
+              <div class="bg-white rounded-2xl border border-blushBorder overflow-hidden shadow-xs">
+                <div class="px-4 py-2.5 bg-blushSoft/70 border-b border-blushBorder flex items-center justify-between">
+                  <h3 class="font-display text-xl font-bold text-roseDark">${side} Side</h3>
+                  <span class="text-xs font-semibold text-roseMain">${list.length} guests</span>
+                </div>
+                <div class="space-y-2.5 p-3">
+                  ${list.map(g => `
+                    <div class="bg-blush/50 rounded-xl border border-blushBorder p-3">
+                      <div class="flex justify-between items-start gap-2">
+                        <div>
+                          <div class="font-bold text-berry">${escapeHtml(g.name)} <span class="text-xs font-normal text-berryMuted">(${g.count})</span></div>
+                          <div class="text-xs text-berryMuted">${escapeHtml([g.phone, g.email, g.address].filter(Boolean).join(' • '))}</div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                          <button onclick="editGuest('${g.id}')" class="text-xs text-berry font-semibold hover:text-roseMain">Edit</button>
+                          <button onclick="deleteGuest('${g.id}')" class="text-xs text-roseMain font-semibold">Remove</button>
+                        </div>
+                      </div>
+                      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 mt-2.5 pt-2 border-t border-blushBorder/60 text-xs items-center">
+                        <label class="flex items-center gap-1"><input type="checkbox" ${g.saveTheDate ? 'checked' : ''} onchange="toggleGuestFlag('${g.id}','saveTheDate')" class="accent-roseMain" /> Save-the-Date</label>
+                        <label class="flex items-center gap-1"><input type="checkbox" ${g.invited ? 'checked' : ''} onchange="toggleGuestFlag('${g.id}','invited')" class="accent-roseMain" /> Invited</label>
+                        <label class="flex items-center gap-1"><input type="checkbox" ${g.rsvp ? 'checked' : ''} onchange="toggleGuestFlag('${g.id}','rsvp')" class="accent-roseMain" /> RSVP'd</label>
+                        <label class="flex items-center gap-1"><input type="checkbox" ${g.thankYou ? 'checked' : ''} onchange="toggleGuestFlag('${g.id}','thankYou')" class="accent-roseMain" /> Thank-You</label>
+                        <input type="text" value="${escapeHtml(g.gift || '')}" placeholder="Gift..." onchange="updateGuestGift('${g.id}',this.value)" class="col-span-2 sm:col-span-1 rounded-lg border border-blushBorder px-2 py-1 text-xs" />
+                      </div>
+                    </div>
+                  `).join('') || `<div class="text-xs text-berryMuted italic">No guests on ${side} side.</div>`}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+    function addGuest() {
+      const name = document.getElementById('gName').value.trim(); if (!name) return;
+      state.guests.unshift({ id: 'g_' + Date.now(), name, side: 'Both', phone: document.getElementById('gPhone').value.trim(), email: document.getElementById('gEmail').value.trim(), address: document.getElementById('gAddress').value.trim(), count: Number(document.getElementById('gCount').value) || 1, gift: '', saveTheDate: false, invited: false, rsvp: false, thankYou: false, updatedAt: Date.now() });
+      saveState(); renderTab(); showToast('Guest added!');
+    }
+    function editGuest(id) {
+      const g = state.guests.find(x => x.id === id);
+      if (!g) return;
+      const name = prompt('Guest name:', g.name);
+      if (name === null || !name.trim()) return;
+      const side = prompt('Side (Groom, Bride, Both):', g.side || 'Both');
+      const count = prompt('Number attending:', String(g.count || 1));
+      g.name = name.trim();
+      if (side && ['Groom', 'Bride', 'Both'].includes(side.trim())) g.side = side.trim();
+      if (count && Number(count) > 0) g.count = Number(count);
+      g.updatedAt = Date.now();
+      saveState(); renderTab(); showToast('Guest updated!');
+    }
+    function toggleGuestFlag(id, f) { const g = state.guests.find(x => x.id === id); if (g) { g[f] = !g[f]; saveState(); renderTab(); } }
+    function updateGuestGift(id, v) { const g = state.guests.find(x => x.id === id); if (g) { g.gift = v; saveState(); } }
+    function deleteGuest(id) { state.guests = state.guests.filter(x => x.id !== id); saveState(); renderTab(); }
+
+    /*************************************************************************
+     * 9. TAB 4: PHOTOGRAPHY
+     *************************************************************************/
+    function renderPhotosTab() {
+      const cats = [...new Set(state.photos.map(p => p.category))];
+      return `<div class="mb-4"><h2 class="font-display text-3xl font-bold text-roseDark">Photography Shot List</h2></div>
+        <div class="space-y-4">${cats.map(cat => `
+          <div class="bg-white rounded-2xl border border-blushBorder overflow-hidden shadow-xs">
+            <div class="px-4 py-2.5 bg-blushSoft/70 border-b border-blushBorder flex items-center justify-between">
+              <span class="font-display text-xl font-bold text-roseDark">${cat}</span>
+              <button onclick="addPhotoShot('${cat}')" class="px-2.5 py-1 rounded-full bg-roseMain text-white text-[11px] font-semibold">+ Add Shot</button>
+            </div>
+            <div class="divide-y divide-blushBorder/50">${state.photos.filter(p => p.category === cat).map(p => `
+              <div class="px-4 py-2.5 flex items-center gap-2.5">
+                <input type="checkbox" ${p.done ? 'checked' : ''} onchange="togglePhoto('${p.id}')" class="w-4 h-4 accent-roseMain" />
+                <span class="flex-1 text-sm ${p.done ? 'line-through text-berryMuted' : ''}">${escapeHtml(p.shot)}</span>
+                <button onclick="editPhotoShot('${p.id}')" class="text-xs font-semibold text-berry">Edit</button>
+                <button onclick="openNotesDrawer('${p.id}','${escapeHtml(p.shot).replace(/'/g, "\\'")}')" class="text-xs font-semibold text-roseMain">Notes</button>
+                <button onclick="deletePhotoShot('${p.id}')" class="text-xs text-berryMuted hover:text-roseMain">✕</button>
+              </div>`).join('')}
+            </div>
+          </div>`).join('')}</div>`;
+    }
+    function addPhotoShot(cat) {
+      const shot = prompt(`Add photo shot to ${cat}:`);
+      if (!shot || !shot.trim()) return;
+      state.photos.push({ id: 'p_' + Date.now(), category: cat, shot: shot.trim(), done: false, updatedAt: Date.now() });
+      saveState(); renderTab(); showToast('Shot added!');
+    }
+    function editPhotoShot(id) {
+      const p = state.photos.find(x => x.id === id);
+      if (!p) return;
+      const shot = prompt('Edit photo shot:', p.shot);
+      if (shot === null || !shot.trim()) return;
+      p.shot = shot.trim(); saveState(); renderTab(); showToast('Shot updated!');
+    }
+    function deletePhotoShot(id) { state.photos = state.photos.filter(x => x.id !== id); saveState(); renderTab(); }
+    function togglePhoto(id) { const p = state.photos.find(x => x.id === id); if (p) { p.done = !p.done; saveState(); renderTab(); } }
+
+    /*************************************************************************
+     * 10. TAB 5: MUSIC
+     *************************************************************************/
+    function renderMusicTab() {
+      const cats = [...new Set(state.music.map(m => m.category))];
+      return `<div class="mb-4"><h2 class="font-display text-3xl font-bold text-roseDark">Music Planner</h2></div>
+        <div class="space-y-4">${cats.map(cat => `
+          <div class="bg-white rounded-2xl border border-blushBorder overflow-hidden shadow-xs">
+            <div class="px-4 py-2.5 bg-blushSoft/70 border-b border-blushBorder flex items-center justify-between">
+              <span class="font-display text-xl font-bold text-roseDark">${cat}</span>
+              <button onclick="addMusicItem('${cat}')" class="px-2.5 py-1 rounded-full bg-roseMain text-white text-[11px] font-semibold">+ Add Moment</button>
+            </div>
+            <div class="divide-y divide-blushBorder/50">${state.music.filter(m => m.category === cat).map(m => `
+              <div class="p-3 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+                <div class="sm:col-span-3 flex items-center justify-between gap-1">
+                  <span class="text-sm font-semibold truncate">${escapeHtml(m.moment)}</span>
+                  <button onclick="editMusicMoment('${m.id}')" class="text-[10px] text-berryMuted hover:text-roseMain">Edit</button>
+                </div>
+                <input value="${escapeHtml(m.song)}" placeholder="Song Title" onchange="updateMusic('${m.id}','song',this.value)" class="sm:col-span-4 rounded-lg border border-blushBorder px-2.5 py-1.5 text-sm" />
+                <input value="${escapeHtml(m.artist)}" placeholder="Artist" onchange="updateMusic('${m.id}','artist',this.value)" class="sm:col-span-3 rounded-lg border border-blushBorder px-2.5 py-1.5 text-sm" />
+                <div class="sm:col-span-2 flex gap-1">
+                  <input value="${escapeHtml(m.time)}" placeholder="Time" onchange="updateMusic('${m.id}','time',this.value)" class="w-full rounded-lg border border-blushBorder px-2 py-1.5 text-xs" />
+                  <button onclick="openNotesDrawer('${m.id}','${escapeHtml(m.moment).replace(/'/g, "\\'")}')" class="px-2 py-1.5 rounded-lg bg-blushSoft text-roseDark text-xs font-bold">♪</button>
+                  <button onclick="deleteMusicItem('${m.id}')" class="px-1.5 text-xs text-berryMuted hover:text-roseMain">✕</button>
+                </div>
+              </div>`).join('')}
+            </div>
+          </div>`).join('')}</div>`;
+    }
+    function addMusicItem(cat) {
+      const moment = prompt(`Add music moment to ${cat}:`);
+      if (!moment || !moment.trim()) return;
+      state.music.push({ id: 'm_' + Date.now(), category: cat, moment: moment.trim(), song: '', artist: '', time: '', updatedAt: Date.now() });
+      saveState(); renderTab(); showToast('Music moment added!');
+    }
+    function editMusicMoment(id) {
+      const m = state.music.find(x => x.id === id);
+      if (!m) return;
+      const moment = prompt('Edit moment name:', m.moment);
+      if (moment === null || !moment.trim()) return;
+      m.moment = moment.trim(); saveState(); renderTab(); showToast('Updated!');
+    }
+    function deleteMusicItem(id) { state.music = state.music.filter(x => x.id !== id); saveState(); renderTab(); }
+    function updateMusic(id, f, v) { const m = state.music.find(x => x.id === id); if (m) { m[f] = v; saveState(); } }
+
+    /*************************************************************************
+     * 11. TAB 6: FLOWERS
+     *************************************************************************/
+    function renderFlowersTab() {
+      const cats = [...new Set(state.flowers.map(f => f.category))];
+      return `
+        <div class="mb-4"><h2 class="font-display text-3xl font-bold text-roseDark">Flower Planner</h2></div>
+        <div class="space-y-4 mb-6">
+          ${cats.map(cat => `
+            <div class="bg-white rounded-2xl border border-blushBorder overflow-hidden shadow-xs">
+              <div class="px-4 py-2.5 bg-blushSoft/70 border-b border-blushBorder flex items-center justify-between">
+                <span class="font-display text-xl font-bold text-roseDark">${cat}</span>
+                <button onclick="addFlowerItem('${cat}')" class="px-2.5 py-1 rounded-full bg-roseMain text-white text-[11px] font-semibold">+ Add Item</button>
+              </div>
+              <div class="divide-y divide-blushBorder/50">
+                ${state.flowers.filter(f => f.category === cat).map(f => `
+                  <div class="p-3 flex flex-col sm:flex-row sm:items-center gap-2">
+                    <div class="sm:w-56 flex items-center justify-between gap-1">
+                      <span class="text-sm font-semibold text-berry truncate">${escapeHtml(f.item)}</span>
+                      <button onclick="editFlowerItem('${f.id}')" class="text-[10px] text-berryMuted hover:text-roseMain">Edit</button>
+                    </div>
+                    <input value="${escapeHtml(f.description)}" placeholder="Flower choices, colors, notes..." onchange="updateFlower('${f.id}',this.value)" class="flex-1 rounded-lg border border-blushBorder px-3 py-1.5 text-sm" />
+                    <button onclick="deleteFlowerItem('${f.id}')" class="text-xs text-berryMuted hover:text-roseMain self-end sm:self-center">✕</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="bg-white rounded-2xl border border-blushBorder p-4 shadow-xs">
+          <h3 class="font-display text-2xl font-bold text-roseDark mb-3">Flowers by Season</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            ${Object.entries(SEASONAL_FLOWERS).map(([season, list]) => `
+              <div class="rounded-xl bg-blush p-3 border border-blushBorder">
+                <div class="text-xs font-bold uppercase tracking-wider text-roseMain mb-1.5">${season}</div>
+                <div class="text-xs text-berry space-y-0.5">${list.map(fl => `<div>• ${escapeHtml(fl)}</div>`).join('')}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+    function updateFlower(id, v) { const f = state.flowers.find(x => x.id === id); if (f) { f.description = v; saveState(); } }
+    function addFlowerItem(cat) {
+      const item = prompt(`Add flower item to ${cat}:`);
+      if (!item || !item.trim()) return;
+      state.flowers.push({ id: 'f_' + Date.now(), category: cat, item: item.trim(), description: '', updatedAt: Date.now() });
+      saveState(); renderTab(); showToast('Flower item added!');
+    }
+    function editFlowerItem(id) {
+      const f = state.flowers.find(x => x.id === id);
+      if (!f) return;
+      const item = prompt('Edit flower item name:', f.item);
+      if (item === null || !item.trim()) return;
+      f.item = item.trim(); saveState(); renderTab(); showToast('Updated!');
+    }
+    function deleteFlowerItem(id) { state.flowers = state.flowers.filter(x => x.id !== id); saveState(); renderTab(); }
+
+    /*************************************************************************
+     * 12. TAB 7: INTERACTIVE RECEPTION SEATING ROOM
+     *************************************************************************/
+    function renderSeatingTab() {
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-display text-3xl font-bold text-roseDark">Reception Room Layout</h2>
+            <p class="text-xs text-berryMuted">Drag tables to arrange the room. Tap any table to edit its shape, seats, and names.</p>
+          </div>
+          <button onclick="addRoomTable()" class="px-4 py-2 rounded-full bg-roseMain text-white text-xs font-semibold shadow-sm hover:bg-roseDark transition">+ Add Table</button>
+        </div>
+
+        <div id="roomCanvas" class="relative w-full h-[460px] sm:h-[520px] rounded-2xl border-2 border-blushBorder shadow-inner overflow-hidden">
+          <div class="absolute top-2 left-3 text-[10px] uppercase tracking-widest font-bold text-pink-300 pointer-events-none">Reception Floor Plan</div>
+          ${state.tables.map(t => {
+            const filled = (t.names || []).filter(n => n && n.trim()).length;
+            const isRect = t.shape === 'rectangle';
+            return `
+              <div class="room-table flex flex-col items-center justify-center text-center border-2 ${isRect ? 'rounded-2xl w-44 h-20 bg-roseMain text-white border-roseDark' : 'rounded-full w-24 h-24 sm:w-28 sm:h-28 bg-white text-berry border-roseMain'} shadow-md p-2"
+                   data-tid="${t.id}"
+                   style="left:${t.x}%; top:${t.y}%;">
+                <div class="text-xs font-bold leading-tight truncate max-w-full">${escapeHtml(t.name)}</div>
+                <div class="text-[10px] mt-0.5 px-1.5 py-0.5 rounded-full font-semibold ${isRect ? 'bg-white/25 text-white' : 'bg-blushSoft text-roseDark'}">${filled}/${t.seats} seats</div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function addRoomTable() {
+      const n = state.tables.length;
+      state.tables.push({
+        id: 't_' + Date.now(),
+        name: `Table ${n}`,
+        shape: 'circle',
+        seats: 8,
+        x: Math.min(70, 15 + (n * 8) % 55),
+        y: Math.min(72, 28 + (n * 10) % 45),
+        names: Array(8).fill('')
+      });
+      saveState();
+      renderTab();
+      showToast('Table added! Tap to edit or drag to place.');
+    }
+
+    function bindTableDragging() {
+      const canvas = document.getElementById('roomCanvas');
+      if (!canvas) return;
+      canvas.querySelectorAll('.room-table').forEach(el => {
+        let startX, startY, origX, origY, moved = false;
+        const tid = el.dataset.tid;
+
+        const onStart = (clientX, clientY) => {
+          moved = false;
+          startX = clientX;
+          startY = clientY;
+          const t = state.tables.find(x => x.id === tid);
+          origX = t.x; origY = t.y;
+        };
+        const onMove = (clientX, clientY) => {
+          const rect = canvas.getBoundingClientRect();
+          const dx = clientX - startX;
+          const dy = clientY - startY;
+          if (Math.abs(dx) > 5 || Math.abs(dy) > 5) moved = true;
+          const nx = Math.max(2, Math.min(82, origX + (dx / rect.width) * 100));
+          const ny = Math.max(4, Math.min(82, origY + (dy / rect.height) * 100));
+          el.style.left = nx + '%';
+          el.style.top = ny + '%';
+          const t = state.tables.find(x => x.id === tid);
+          t.x = nx; t.y = ny;
+        };
+        const onEnd = () => {
+          if (moved) {
+            saveState();
+          } else {
+            openTableEditor(tid);
+          }
+        };
+
+        el.addEventListener('mousedown', e => {
+          e.preventDefault();
+          onStart(e.clientX, e.clientY);
+          const mm = ev => onMove(ev.clientX, ev.clientY);
+          const mu = () => { window.removeEventListener('mousemove', mm); window.removeEventListener('mouseup', mu); onEnd(); };
+          window.addEventListener('mousemove', mm);
+          window.addEventListener('mouseup', mu);
+        });
+
+        el.addEventListener('touchstart', e => {
+          const touch = e.touches[0];
+          onStart(touch.clientX, touch.clientY);
+          const tm = ev => { const tc = ev.touches[0]; onMove(tc.clientX, tc.clientY); };
+          const te = () => { window.removeEventListener('touchmove', tm); window.removeEventListener('touchend', te); onEnd(); };
+          window.addEventListener('touchmove', tm, { passive: true });
+          window.addEventListener('touchend', te);
+        }, { passive: true });
+      });
+    }
+
+    function openTableEditor(tid) {
+      editingTableId = tid;
+      const t = state.tables.find(x => x.id === tid);
+      if (!t) return;
+      document.getElementById('editTableName').value = t.name;
+      document.getElementById('editTableSeats').value = t.seats;
+      setModalTableShape(t.shape);
+      renderSeatInputs(t.seats, t.names || []);
+      const m = document.getElementById('tableEditorModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeTableEditor() {
+      const m = document.getElementById('tableEditorModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+      editingTableId = null;
+    }
+    function setModalTableShape(shape) {
+      modalTableShape = shape;
+      document.getElementById('shapeBtnCircle').className = `flex-1 py-1.5 rounded-lg transition ${shape === 'circle' ? 'bg-roseMain text-white' : 'text-berryMuted'}`;
+      document.getElementById('shapeBtnRect').className = `flex-1 py-1.5 rounded-lg transition ${shape === 'rectangle' ? 'bg-roseMain text-white' : 'text-berryMuted'}`;
+    }
+    function renderSeatInputs(count, existingNames) {
+      const n = Math.max(2, Math.min(20, Number(count) || 8));
+      const names = existingNames || Array.from(document.querySelectorAll('.seat-name-input')).map(i => i.value);
+      const guestOptions = state.guests.map(g => g.name).filter(Boolean);
+
+      document.getElementById('seatInputsList').innerHTML = Array.from({ length: n }).map((_, idx) => {
+        const currentVal = names[idx] || '';
+        const isKnownGuest = guestOptions.includes(currentVal);
+        const isCustomOther = currentVal && !isKnownGuest;
+        return `
+          <div class="flex items-center gap-1.5">
+            <span class="w-5 text-right text-xs font-bold text-roseMain shrink-0">${idx + 1}.</span>
+            <select onchange="handleSeatSelectChange(this, ${idx})" class="seat-guest-select w-36 rounded-lg border border-blushBorder px-2 py-1.5 text-xs bg-blush shrink-0">
+              <option value="">-- Guest List --</option>
+              ${guestOptions.map(gn => `<option value="${escapeHtml(gn)}" ${currentVal === gn ? 'selected' : ''}>${escapeHtml(gn)}</option>`).join('')}
+              <option value="__OTHER__" ${isCustomOther ? 'selected' : ''}>Other...</option>
+            </select>
+            <input type="text" class="seat-name-input flex-1 min-w-0 rounded-lg border border-blushBorder px-2.5 py-1.5 text-sm focus:ring-2 focus:ring-roseMain focus:outline-none ${isCustomOther || !currentVal ? '' : 'hidden'}" value="${escapeHtml(currentVal)}" placeholder="Type guest name..." />
+          </div>
+        `;
+      }).join('');
+    }
+    function handleSeatSelectChange(selectEl) {
+      const row = selectEl.parentElement;
+      const inputEl = row.querySelector('.seat-name-input');
+      if (selectEl.value === '__OTHER__') {
+        inputEl.classList.remove('hidden');
+        inputEl.value = '';
+        inputEl.focus();
+      } else if (selectEl.value === '') {
+        inputEl.value = '';
+        inputEl.classList.add('hidden');
+      } else {
+        inputEl.value = selectEl.value;
+        inputEl.classList.add('hidden');
+      }
+    }
+    function saveTableEditor() {
+      const t = state.tables.find(x => x.id === editingTableId);
+      if (!t) return;
+      t.name = document.getElementById('editTableName').value.trim() || 'Table';
+      t.shape = modalTableShape;
+      t.seats = Math.max(2, Math.min(20, Number(document.getElementById('editTableSeats').value) || 8));
+      const rows = Array.from(document.querySelectorAll('#seatInputsList > div'));
+      t.names = rows.map(row => {
+        const sel = row.querySelector('.seat-guest-select').value;
+        const inp = row.querySelector('.seat-name-input').value.trim();
+        if (sel === '__OTHER__') return inp;
+        if (sel && sel !== '') return sel;
+        return inp;
+      });
+      saveState();
+      closeTableEditor();
+      renderTab();
+      showToast('Table saved!');
+    }
+    function deleteEditingTable() {
+      state.tables = state.tables.filter(x => x.id !== editingTableId);
+      saveState();
+      closeTableEditor();
+      renderTab();
+      showToast('Table removed');
+    }
+
+    /*************************************************************************
+     * 13. RICH NOTES DRAWER (WITH CAMERA + GALLERY + AUDIO)
+     *************************************************************************/
+    function openNotesDrawer(key, title) {
+      currentNoteKey = key;
+      if (!state.notes[key]) state.notes[key] = { text: '', contact: { name: '', phone: '', email: '', address: '' }, images: [], audios: [], updatedAt: Date.now() };
+      const n = state.notes[key];
+      document.getElementById('notesDrawerTitle').textContent = title;
+      document.getElementById('noteText').value = n.text || '';
+      document.getElementById('noteContactName').value = n.contact?.name || '';
+      document.getElementById('noteContactPhone').value = n.contact?.phone || '';
+      document.getElementById('noteContactEmail').value = n.contact?.email || '';
+      document.getElementById('noteContactAddress').value = n.contact?.address || '';
+      document.getElementById('noteLastModified').textContent = n.updatedAt ? 'Saved ' + new Date(n.updatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
+      renderNoteAttachments();
+      document.getElementById('notesDrawerOverlay').classList.remove('hidden');
+    }
+    function closeNotesDrawer() { document.getElementById('notesDrawerOverlay').classList.add('hidden'); currentNoteKey = null; }
+    function renderNoteAttachments() {
+      const n = state.notes[currentNoteKey];
+      document.getElementById('noteImagesPreview').innerHTML = (n.images || []).map((src, i) => `
+        <div class="relative rounded-xl overflow-hidden border border-blushBorder aspect-square">
+          <img src="${src}" class="w-full h-full object-cover" />
+          <button onclick="state.notes[currentNoteKey].images.splice(${i},1);renderNoteAttachments()" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/60 text-white text-[10px]">✕</button>
+        </div>`).join('');
+      document.getElementById('noteAudiosPreview').innerHTML = (n.audios || []).map((a, i) => `
+        <div class="bg-blush rounded-xl p-2 border border-blushBorder space-y-1">
+          <div class="flex justify-between text-[11px] font-medium"><span class="truncate">${escapeHtml(a.name)}</span><button onclick="state.notes[currentNoteKey].audios.splice(${i},1);renderNoteAttachments()" class="text-roseMain">Remove</button></div>
+          <audio controls src="${a.data}" class="w-full h-8"></audio>
+        </div>`).join('');
+    }
+    function handleNoteImageUpload(e) {
+      const file = e.target.files[0]; if (!file) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas');
+          const s = Math.min(1, 640 / img.width);
+          c.width = img.width * s; c.height = img.height * s;
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          state.notes[currentNoteKey].images.push(c.toDataURL('image/jpeg', 0.72));
+          renderNoteAttachments();
+        };
+        img.src = ev.target.result;
+      };
+      r.readAsDataURL(file);
+    }
+    function handleNoteAudioUpload(e) {
+      const file = e.target.files[0]; if (!file) return;
+      const r = new FileReader();
+      r.onload = ev => { state.notes[currentNoteKey].audios.push({ name: file.name, data: ev.target.result }); renderNoteAttachments(); };
+      r.readAsDataURL(file);
+    }
+    function saveNotesDrawer() {
+      if (!currentNoteKey) return;
+      state.notes[currentNoteKey] = {
+        ...state.notes[currentNoteKey],
+        text: document.getElementById('noteText').value.trim(),
+        contact: {
+          name: document.getElementById('noteContactName').value.trim(),
+          phone: document.getElementById('noteContactPhone').value.trim(),
+          email: document.getElementById('noteContactEmail').value.trim(),
+          address: document.getElementById('noteContactAddress').value.trim()
+        },
+        updatedAt: Date.now()
+      };
+      saveState(); closeNotesDrawer(); renderTab(); showToast('Notes saved!');
+    }
+
+    /*************************************************************************
+     * 14. SETTINGS, SYNC & BACKUP
+     *************************************************************************/
+    function openSettingsModal() {
+      document.getElementById('settingsDateInput').value = state.weddingDate;
+      document.getElementById('settingsRateInput').value = state.exchangeRate;
+      const m = document.getElementById('settingsModal'); m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeSettingsModal() { const m = document.getElementById('settingsModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function triggerManualSync() { showToast(navigator.onLine ? 'All changes saved locally & ready!' : 'Offline — saved locally'); }
+    function downloadJSONBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `shan-and-pop-wedding-backup-${state.weddingDate}.json`;
+      a.click();
+      closeSettingsModal(); showToast('Backup downloaded!');
+    }
+    function importJSONBackup(e) {
+      const file = e.target.files[0]; if (!file) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && parsed.checklist && parsed.budget) { state = parsed; saveState(); renderTab(); closeSettingsModal(); showToast('Backup restored!'); }
+        } catch (err) { showToast('Invalid backup file'); }
+      };
+      r.readAsText(file);
+    }
+
+    // Boot
+    applyTheme();
+    renderNavs();
+    updateHeaderAndKPIs();
+    renderTab();
+  </script>
+</body>
+</html>
