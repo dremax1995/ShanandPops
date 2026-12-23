@@ -12,6 +12,8 @@
   <meta name="apple-mobile-web-app-title" content="Shan & Pop" />
   <meta name="mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" id="appleTouchIcon" href="./icon.svg" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -458,6 +460,7 @@
           <button type="button" onclick="toggleDarkPinkTheme()" class="px-3 py-1.5 rounded-full bg-roseMain text-white text-xs font-semibold">Toggle</button>
         </div>
         <div class="pt-2 border-t border-blushBorder/70 space-y-2">
+          <button id="installAppBtn" onclick="installPWA()" class="hidden w-full py-2.5 rounded-xl bg-emerald-600 text-white font-semibold text-sm hover:bg-emerald-700 transition">Install App on Device</button>
           <button onclick="window.print()" class="w-full py-2.5 rounded-xl bg-roseMain text-white font-semibold text-sm hover:bg-roseDark transition">Print Summary</button>
           <button onclick="downloadJSONBackup()" class="w-full py-2.5 rounded-xl bg-blushSoft text-roseDark font-semibold text-sm hover:bg-blushBorder transition">Download JSON Backup</button>
           <label class="block w-full py-2.5 rounded-xl border border-blushBorder text-center text-berry font-semibold text-sm hover:bg-blush cursor-pointer transition">
@@ -1878,9 +1881,62 @@
     updateHeaderAndKPIs();
     renderTab();
 
+    let deferredInstallPrompt = null;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById('installAppBtn');
+      if (btn) btn.classList.remove('hidden');
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      const btn = document.getElementById('installAppBtn');
+      if (btn) btn.classList.add('hidden');
+      showToast('App installed!');
+    });
+
+    async function installPWA() {
+      if (!deferredInstallPrompt) {
+        showToast('Use your browser menu -> Install App or Add to Home Screen');
+        return;
+      }
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      if (outcome === 'accepted') {
+        deferredInstallPrompt = null;
+      }
+    }
+
+    (function setupAppleTouchIcon() {
+      try {
+        const c = document.createElement('canvas');
+        c.width = 180;
+        c.height = 180;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#DB2777';
+        ctx.fillRect(0, 0, 180, 180);
+        ctx.fillStyle = '#FFF5F7';
+        ctx.beginPath();
+        ctx.moveTo(90, 142);
+        ctx.bezierCurveTo(90, 142, 30, 104, 30, 65);
+        ctx.bezierCurveTo(30, 44, 47, 30, 66, 30);
+        ctx.bezierCurveTo(78, 30, 86, 37, 90, 45);
+        ctx.bezierCurveTo(94, 37, 102, 30, 114, 30);
+        ctx.bezierCurveTo(133, 30, 150, 44, 150, 65);
+        ctx.bezierCurveTo(150, 104, 90, 142, 90, 142);
+        ctx.closePath();
+        ctx.fill();
+        const link = document.getElementById('appleTouchIcon');
+        if (link) link.href = c.toDataURL('image/png');
+      } catch (e) {}
+    })();
+
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js', { scope: './' })
+          .catch((err) => console.error('Service worker registration failed:', err));
       });
     }
   </script>

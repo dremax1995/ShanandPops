@@ -1,5 +1,5 @@
-const CACHE_NAME = 'shan-pop-wedding-v1';
-const ASSETS = ['./', './index.html', './manifest.json'];
+const CACHE_NAME = 'shan-pop-wedding-v2';
+const ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './icon-maskable.svg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -20,8 +20,10 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     fetch(event.request)
       .then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        if (res && res.status === 200) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
         return res;
       })
       .catch(() => caches.match(event.request).then((cached) => cached || caches.match('./index.html')))
